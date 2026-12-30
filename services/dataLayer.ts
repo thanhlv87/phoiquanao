@@ -22,6 +22,8 @@ const db = initializeFirestore(app, {
 });
 
 const storage = getStorage(app);
+// Mặc định SDK thử lại tới 10 phút: rớt mạng giữa chừng thì màn hình đứng im quá lâu.
+storage.maxUploadRetryTime = 2 * 60 * 1000;
 
 export interface StoredImage {
     full: string;

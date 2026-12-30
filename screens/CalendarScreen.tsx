@@ -1,6 +1,6 @@
 
 import React, { useState, useMemo, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useOutfits } from '../hooks/useOutfits';
 import { Icon } from '../components/Icon';
 import { Outfit } from '../types';
@@ -123,8 +123,11 @@ export const CalendarScreen: React.FC = () => {
   const today = new Date();
   const todayId = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [selectedDateId, setSelectedDateId] = useState<string>(todayId);
+  // Màn tải nhiều ảnh gửi kèm ngày vừa thêm để lịch mở đúng tháng đó.
+  const openDateId = (useLocation().state as { dateId?: string } | null)?.dateId;
+
+  const [currentDate, setCurrentDate] = useState(() => openDateId ? parseDateString(openDateId) : new Date());
+  const [selectedDateId, setSelectedDateId] = useState<string>(openDateId || todayId);
   const [selectedOutfitForModal, setSelectedOutfitForModal] = useState<Outfit | null>(null);
 
   const currentYear = currentDate.getFullYear();
@@ -224,6 +227,14 @@ export const CalendarScreen: React.FC = () => {
       </header>
       
       <div className="flex-1 overflow-y-auto pb-24">
+        <button
+          type="button"
+          onClick={() => navigate('/import')}
+          className="mx-6 mt-4 w-[calc(100%-3rem)] flex items-center justify-center gap-2 bg-white border border-slate-100 shadow-sm rounded-2xl py-3 text-brand-600 text-[11px] font-black active:scale-95 transition-all"
+        >
+          <Icon name="images" className="w-4 h-4" />
+          Tải nhiều ảnh, tự xếp theo ngày chụp
+        </button>
         <OutfitPreview
             dateId={selectedDateId}
             outfits={outfitsByDate[selectedDateId] || []}

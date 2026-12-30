@@ -2,7 +2,7 @@
 import React from 'react';
 
 interface IconProps extends React.SVGProps<SVGSVGElement> {
-  name: 'home' | 'calendar' | 'plus' | 'back' | 'chevron-left' | 'chevron-right' | 'logout' | 'search' | 'chart-bar' | 'mail' | 'lock' | 'trash' | 'settings' | 'palette' | 'info' | 'share' | 'install' | 'google';
+  name: 'home' | 'calendar' | 'plus' | 'back' | 'chevron-left' | 'chevron-right' | 'logout' | 'search' | 'chart-bar' | 'mail' | 'lock' | 'trash' | 'settings' | 'palette' | 'info' | 'share' | 'install' | 'google' | 'images';
 }
 
 export const Icon: React.FC<IconProps> = ({ name, ...props }) => {
@@ -144,6 +144,15 @@ export const Icon: React.FC<IconProps> = ({ name, ...props }) => {
                 <rect x="5" y="2" width="14" height="20" rx="3" />
                 <path d="M12 8v7" />
                 <path d="m9 12 3 3 3-3" />
+            </svg>
+        );
+    case 'images':
+        return (
+            <svg {...defaultProps}>
+                <rect x="7" y="3" width="14" height="14" rx="2" />
+                <path d="M3 7v12a2 2 0 0 0 2 2h12" />
+                <path d="m7 14 4-4 6 6" />
+                <circle cx="16" cy="8" r="1" />
             </svg>
         );
     case 'google':

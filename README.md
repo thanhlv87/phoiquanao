@@ -5,6 +5,8 @@ Nhật ký thời trang tối giản dạng PWA: chụp lại trang phục mỗi
 ## Tính năng
 
 - **Nhật ký theo ngày** — nhiều bộ trang phục cho mỗi ngày, kèm nhiều ảnh (tự nén trước khi tải lên).
+- **Tải nhiều ảnh cũ** — chọn cả loạt ảnh, app đọc ngày chụp trong metadata (EXIF) rồi tự xếp
+  vào đúng ngày trên lịch; ảnh cùng ngày gộp thành một bộ, xem lại và sửa ngày được trước khi lưu.
 - **Lịch** — xem cả tháng dưới dạng ảnh thu nhỏ, bấm vào ngày để xem chi tiết.
 
 Điều hướng gọn trong hai tab: Home và Lịch.

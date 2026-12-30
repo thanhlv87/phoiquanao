@@ -11,6 +11,7 @@ import { ThemeProvider } from './hooks/useTheme';
 
 // Chỉ Home + Auth nằm trong bundle khởi động; các màn còn lại tải theo nhu cầu.
 const CalendarScreen = lazy(() => import('./screens/CalendarScreen').then(m => ({ default: m.CalendarScreen })));
+const ImportScreen = lazy(() => import('./screens/ImportScreen').then(m => ({ default: m.ImportScreen })));
 const AddOutfitScreen = lazy(() => import('./screens/AddOutfitScreen').then(m => ({ default: m.AddOutfitScreen })));
 
 const HomeSkeleton: React.FC = () => (
@@ -98,6 +99,7 @@ function AppContent() {
                   <Routes>
                     <Route path="/" element={<HomeScreen />} />
                     <Route path="/calendar" element={<CalendarScreen />} />
+                    <Route path="/import" element={<ImportScreen />} />
                     <Route path="/add-outfit/:date" element={<AddOutfitScreen />} />
                     <Route path="/outfit/:outfitId" element={<AddOutfitScreen />} />
                     <Route path="*" element={<Navigate to="/" replace />} />

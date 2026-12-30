@@ -49,7 +49,10 @@ export const formatDate = (date: Date): string => {
 };
 
 export const parseDateString = (dateStr: string): Date => {
+  // Bản ghi cũ có thể thiếu hoặc hỏng ngày: trả về hôm nay thay vì làm sập giao diện.
+  if (typeof dateStr !== 'string') return new Date();
   const [year, month, day] = dateStr.split('-').map(Number);
+  if (!Number.isFinite(year) || !Number.isFinite(month) || !Number.isFinite(day)) return new Date();
   // Month is 0-indexed in JS Date
   return new Date(year, month - 1, day);
 };

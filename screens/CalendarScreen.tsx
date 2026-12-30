@@ -5,7 +5,7 @@ import { useOutfits } from '../hooks/useOutfits';
 import { Icon } from '../components/Icon';
 import { Outfit } from '../types';
 import { formatDate, parseDateString } from '../utils/dateUtils';
-import { thumbAt } from '../utils/imageUrls';
+import { imageAt, thumbAt } from '../utils/imageUrls';
 
 const monthNames = [
   "Tháng 1", "Tháng 2", "Tháng 3", "Tháng 4", "Tháng 5", "Tháng 6",
@@ -31,7 +31,7 @@ const OutfitDetailModal: React.FC<{ outfit: Outfit; onClose: () => void; onUpdat
                             ))}
                         </div>
                     ) : (
-                        <img src={outfit.imageUrls[0]} alt="Ảnh trang phục" decoding="async" className="w-full aspect-square object-cover" />
+                        <img src={imageAt(outfit)} alt="Ảnh trang phục" decoding="async" className="w-full aspect-square object-cover" />
                     )}
                     <button type="button" aria-label="Đóng" onClick={onClose} className="absolute top-4 right-4 bg-white/90 text-slate-900 rounded-full w-10 h-10 flex items-center justify-center text-xl shadow-lg">&times;</button>
                 </div>

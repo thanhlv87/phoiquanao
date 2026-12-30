@@ -1,5 +1,5 @@
 // Đổi số này mỗi khi sửa chiến lược cache: activate sẽ dọn sạch cache cũ.
-const CACHE_NAME = 'fashion-mix-v3';
+const CACHE_NAME = 'fashion-mix-v5';
 
 // Vỏ app: đủ để mở được ứng dụng khi mất mạng.
 const APP_SHELL = ['/', '/index.html', '/manifest.json'];
@@ -22,6 +22,26 @@ const isHashedAsset = (url) =>
 
 const isFontAsset = (url) =>
   url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+
+/**
+ * Đường dành riêng của Firebase Hosting: /__/auth/* (trang trung chuyển đăng
+ * nhập Google), /__/firebase/*, /__/hosting/*.
+ *
+ * Service worker phải tránh hẳn những đường này. Hai lý do:
+ *
+ * 1. Trang trung chuyển đăng nhập là một lần "điều hướng trang". Nhánh điều
+ *    hướng bên dưới lưu MỌI trang nó lấy được vào cache dưới tên /index.html.
+ *    Nếu không loại trừ, vỏ app ngoại tuyến bị thay bằng trang đăng nhập của
+ *    Google — mở app lúc mất mạng là ra trang lạ.
+ * 2. Luồng này có tham số một lần dùng và phải đi thẳng ra mạng, không được
+ *    phục vụ từ bản lưu cũ.
+ *
+ * Từ khi authDomain đổi về chính ph-quanao.web.app, mấy đường này nằm cùng gốc
+ * với app nên service worker mới nhìn thấy chúng — trước đó khác gốc, không
+ * nhìn thấy, nên lỗi này chưa lộ ra.
+ */
+const isFirebaseReserved = (url) =>
+  url.origin === self.location.origin && url.pathname.startsWith('/__/');
 
 /** Trả cache ngay cho nhanh, đồng thời tải bản mới về cho lần sau. */
 const staleWhileRevalidate = async (request) => {
@@ -74,6 +94,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Đường trung chuyển đăng nhập của Firebase Hosting: để nguyên cho mạng lo.
+  if (isFirebaseReserved(url)) return;
+
   // Firebase và các API khác luôn cần mạng.
   if (url.hostname.includes('googleapis') || url.hostname.includes('firebase')) {
     if (!isFontAsset(url)) return;
@@ -85,8 +108,13 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+          // Chỉ bản thân vỏ app được quyền làm /index.html ngoại tuyến. Trang nào
+          // lỗi, hoặc bị chuyển sang nơi khác, thì không lưu — đỡ chuyện mở app
+          // lúc mất mạng lại ra một trang lạ.
+          if (response.ok && response.type === 'basic' && !response.redirected) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+          }
           return response;
         })
         .catch(async () => {

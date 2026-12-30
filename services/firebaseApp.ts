@@ -6,12 +6,13 @@ import { getAuth } from "@firebase/auth";
 
 // IMPORTANT: Replace this with your app's Firebase project configuration.
 const firebaseConfig = {
-  apiKey: "AIzaSyBZVwlKbEo1to-1yzlhMu-LjPondnFszzQ",
-  authDomain: "phoiquanao.firebaseapp.com",
-  projectId: "phoiquanao",
-  storageBucket: "phoiquanao.firebasestorage.app",
-  messagingSenderId: "745091328901",
-  appId: "1:745091328901:web:557b8bb09aa74ec17b72ec"
+  apiKey: "AIzaSyCfVFpXPkCW3FD7RVXCYMkY168sgheZ4-s",
+  authDomain: "ph-quanao.web.app",
+  projectId: "ph-quanao",
+  storageBucket: "ph-quanao.firebasestorage.app",
+  messagingSenderId: "976304649575",
+  appId: "1:976304649575:web:cd0ea86fb2097d0cdeabc2",
+  measurementId: "G-L4Y6NXLJYX"
 };
 
 export const app = initializeApp(firebaseConfig);

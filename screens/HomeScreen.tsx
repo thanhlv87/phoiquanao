@@ -7,6 +7,7 @@ import { useToast } from '../hooks/useToast';
 import { getTodayDateString } from '../utils/dateUtils';
 import { Icon } from '../components/Icon';
 import { Outfit } from '../types';
+import { imageAt } from '../utils/imageUrls';
 import { SearchSheet } from '../components/SearchSheet';
 import { StatsSheet } from '../components/StatsSheet';
 import { AccountSheet } from '../components/AccountSheet';
@@ -41,7 +42,7 @@ const OutfitCarousel: React.FC<{ outfits: Outfit[], onNavigate: (id: string) => 
                 {outfits.map((outfit) => (
                     <button type="button" key={outfit.id} onClick={() => onNavigate(outfit.id)} className="snap-start flex-shrink-0 w-[85%] text-left bg-white rounded-[2.2rem] shadow-lg overflow-hidden transition-all hover:scale-[1.01] cursor-pointer p-2 border border-slate-100">
                         <div className="aspect-square rounded-[1.8rem] overflow-hidden relative">
-                          <img src={outfit.imageUrls[0]} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                          <img src={imageAt(outfit)} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                         </div>
                         <div className="p-3">
                             <div className="flex flex-wrap gap-1.5">

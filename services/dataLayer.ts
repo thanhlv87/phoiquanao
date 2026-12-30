@@ -13,6 +13,7 @@ import {
 import { ref, uploadString, getDownloadURL, deleteObject, getStorage } from "@firebase/storage";
 import { app } from './firebaseApp';
 import { Outfit } from '../types';
+import { normalizeOutfit } from '../utils/normalizeOutfit';
 
 const db = initializeFirestore(app, {
     localCache: persistentLocalCache({
@@ -70,7 +71,7 @@ const deleteStored = async (urls: string[]): Promise<void> => {
 };
 
 // --- Outfits ---
-const toOutfit = (id: string, data: Record<string, unknown>): Outfit => ({ id, ...data } as Outfit);
+const toOutfit = (id: string, data: Record<string, unknown>): Outfit => normalizeOutfit(id, data);
 
 /**
  * Theo dõi realtime thay vì đọc một lần: mở app trên máy khác là thấy ngay, và
